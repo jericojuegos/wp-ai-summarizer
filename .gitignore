@@ -1,0 +1,6 @@
+.env
+.agent/
+brain/
+node_modules/
+vendor/
+*.log

@@ -19,3 +19,4 @@
 
 ## Available Skills
 - **Distribution**: `plugin-packager`
+- **Quality**: `security-sentinel`

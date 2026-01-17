@@ -27,6 +27,7 @@ A lightweight WordPress plugin that uses Google Gemini AI to summarize post and 
 ### Skills
 - **`plugin-packager`**: Bundles the plugin into a versioned ZIP file, excluding development assets.
 - **`auto-translator`**: Uses Gemini AI to automatically translate post summaries into Spanish, French, Japanese, or German.
+- **`security-sentinel`**: Performs automated static analysis to detect common WordPress security vulnerabilities (XSS, CSRF, etc.).
 
 ## Environment
 - **Model**: `gemini-2.5-flash-lite` (Configurable via `includes/class-summarizer.php`)

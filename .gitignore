@@ -1,5 +1,6 @@
 .env
 brain/
 node_modules/
+temp_dist/
 vendor/
 *.log

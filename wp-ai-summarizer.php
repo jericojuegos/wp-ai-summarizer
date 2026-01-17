@@ -196,13 +196,13 @@ class AI_Spark_Summarizer {
 			wp_send_json_error( 'Unauthorized' );
 		}
 
-		$text = isset( $_POST['text'] ) ? sanitize_textarea_field( $_POST['text'] ) : '';
-		$target_language = isset( $_POST['target_language'] ) ? sanitize_text_field( $_POST['target_language'] ) : '';
-		
-		// Priority: POST data (for manual test) > Environment Variable
-		$api_key = isset( $_POST['api_key'] ) && ! empty( $_POST['api_key'] ) 
-			? sanitize_text_field( $_POST['api_key'] ) 
-			: ( defined( 'GEMINI_API_KEY' ) ? GEMINI_API_KEY : '' );
+		$raw_text   = isset( $_POST['text'] ) ? $_POST['text'] : '';
+		$raw_lang   = isset( $_POST['target_language'] ) ? $_POST['target_language'] : '';
+		$raw_key    = isset( $_POST['api_key'] ) ? $_POST['api_key'] : '';
+
+		$text            = sanitize_textarea_field( $raw_text );
+		$target_language = sanitize_text_field( $raw_lang );
+		$api_key         = ! empty( $raw_key ) ? sanitize_text_field( $raw_key ) : ( defined( 'GEMINI_API_KEY' ) ? GEMINI_API_KEY : '' );
 
 		if ( empty( $api_key ) ) {
 			wp_send_json_error( 'Gemini API Key is missing. Please add it to your .env file or the form.' );

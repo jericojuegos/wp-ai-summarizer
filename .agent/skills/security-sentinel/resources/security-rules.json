@@ -1,0 +1,26 @@
+[
+    {
+        "id": "missing_nonce",
+        "pattern": "wp_ajax_.*(?![\\s\\S]*check_ajax_referer)",
+        "description": "Potential missing AJAX nonce verification in action handler.",
+        "severity": "High"
+    },
+    {
+        "id": "unsanitized_post",
+        "pattern": "^(?![^\\n]*?sanitize_)[^\\n]*?\\$_POST",
+        "description": "Line contains $_POST but no sanitization function detected.",
+        "severity": "High"
+    },
+    {
+        "id": "dangerous_function",
+        "pattern": "(eval|exec|shell_exec|system|passthru)\\(",
+        "description": "Usage of high-risk PHP function detected.",
+        "severity": "Critical"
+    },
+    {
+        "id": "missing_cap_check",
+        "pattern": "wp_ajax_.*(?![\\s\\S]*current_user_can)",
+        "description": "Potential missing user capability check in AJAX handler.",
+        "severity": "High"
+    }
+]

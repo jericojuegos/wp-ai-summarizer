@@ -1,3 +1,4 @@
+.env
 brain/
 node_modules/
 vendor/

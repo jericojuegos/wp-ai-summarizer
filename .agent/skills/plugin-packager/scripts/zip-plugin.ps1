@@ -1,8 +1,26 @@
 param (
-    [string]$Version = "1.0.0"
+    [string]$Version = ""
 )
 
 $PluginName = "wp-ai-summarizer"
+$MainFile = "wp-ai-summarizer.php"
+
+# Auto-detect version from plugin header if not provided
+if ([string]::IsNullOrEmpty($Version)) {
+    echo "No version provided. Attempting to auto-detect from $MainFile..."
+    if (Test-Path $MainFile) {
+        $VersionLine = Get-Content $MainFile | Select-String "Version:" | Select-Object -First 1
+        if ($VersionLine -match "Version:\s*([0-9.]+)") {
+            $Version = $Matches[1]
+            echo "Detected version: $Version"
+        }
+    }
+}
+
+if ([string]::IsNullOrEmpty($Version)) {
+    $Version = "1.0.0" # Fallback
+    echo "Could not detect version. Falling back to $Version"
+}
 $ZipName = "$PluginName-v$Version.zip"
 $OutputPath = "..\" # Root of the plugin folder
 
@@ -31,9 +49,14 @@ foreach ($file in $Files) {
 }
 
 # Compress
-Compress-Archive -Path $Staging\* -DestinationPath $ZipName
+Compress-Archive -Path $Staging\* -DestinationPath $ZipName -Force
+
+# Small delay to ensure handles are released
+Start-Sleep -Seconds 1
 
 # Cleanup
-Remove-Item -Recurse -Force $Staging
+if (Test-Path $Staging) {
+    Remove-Item -Recurse -Force $Staging -ErrorAction SilentlyContinue
+}
 
 echo "Project packaged successfully: $ZipName"

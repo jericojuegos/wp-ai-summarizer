@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AI Spark Summarizer
  * Description: A simple WordPress plugin that uses AI to summarize post content.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: Jerico
  * License: GPL2
  */

@@ -4,3 +4,4 @@ node_modules/
 temp_dist/
 vendor/
 *.log
+*.zip

@@ -12,8 +12,10 @@
 - Always verify path existence before creating new files.
 
 ## Available Workflows
-- **Automation**: `init-plugin`, `verify-setup`, `test-ai-connection`
-- **Quality**: `code-audit`
+- **Automation**: `init-plugin`
+- `/verify-setup`: Verifies the plugin structure.
+- `/plugin-packager`: Packages the plugin into a ZIP file.
+- `/verify-ui`: Performs automated UI testing using the browser.
 - **Maintenance**: `doc-sync`
 - **Development**: `feature-add`
 

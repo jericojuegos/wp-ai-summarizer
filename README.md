@@ -12,21 +12,24 @@ A lightweight WordPress plugin that uses Google Gemini AI to summarize post and 
 1.  Navigate to the plugin directory: `root/wp-content/plugins/wp-ai-summarizer`.
 2.  Copy `.env.example` to `.env`.
 3.  Add your `GEMINI_API_KEY` to the `.env` file.
-4.  Activate the plugin in WordPress.
+4.  Add your `LOCAL_SITE_URL`, `WP_ADMIN_USER`, and `WP_ADMIN_PASS` for automated UI testing.
+5.  Activate the plugin in WordPress.
 
 ## Agent Capabilities (`/.agent`)
 
 ### Workflows
 - `/init-plugin`: Scaffolds the basic folder structure.
 - `/verify-setup`: Checks project health and folder existence.
+- `/verify-ui`: Performs automated UI verification using the Antigravity browser.
 - `/test-ai-connection`: Validates the Gemini API connection via `.env`.
+- `/plugin-packager`: Bundles the plugin into a versioned ZIP file (Uses Skills).
 - `/code-audit`: Runs a security and standards scan.
 - `/doc-sync`: Synchronizes all documentation and generates this README.
 - `/feature-add`: Follows a strict SOP for adding new functionalities.
 
 ### Skills
-- **`plugin-packager`**: Bundles the plugin into a versioned ZIP file, excluding development assets.
-- **`auto-translator`**: Uses Gemini AI to automatically translate post summaries into Spanish, French, Japanese, or German.
+- **`plugin-packager`**: Logic for bundling the plugin (Auto-detects version from PHP headers).
+- **`auto-translator`**: Uses Gemini AI to automatically translate post summaries.
 - **`security-sentinel`**: Performs automated static analysis to detect common WordPress security vulnerabilities (XSS, CSRF, etc.).
 
 ## Environment

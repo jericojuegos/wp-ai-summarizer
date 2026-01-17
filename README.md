@@ -14,14 +14,18 @@ A lightweight WordPress plugin that uses Google Gemini AI to summarize post and 
 3.  Add your `GEMINI_API_KEY` to the `.env` file.
 4.  Activate the plugin in WordPress.
 
-## Agent Workflows (`/.agent/workflows`)
-You can trigger these commands in Antigravity to automate development:
+## Agent Capabilities (`/.agent`)
+
+### Workflows
 - `/init-plugin`: Scaffolds the basic folder structure.
 - `/verify-setup`: Checks project health and folder existence.
 - `/test-ai-connection`: Validates the Gemini API connection via `.env`.
 - `/code-audit`: Runs a security and standards scan.
 - `/doc-sync`: Synchronizes all documentation and generates this README.
 - `/feature-add`: Follows a strict SOP for adding new functionalities.
+
+### Skills
+- **`plugin-packager`**: Automatically bundles the plugin into a versioned ZIP file for distribution, excluding development files and generating a `readme.txt`.
 
 ## Environment
 - **Model**: `gemini-2.5-flash-lite` (Configurable via `includes/class-summarizer.php`)

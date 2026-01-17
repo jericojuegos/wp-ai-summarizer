@@ -16,3 +16,6 @@
 - **Quality**: `code-audit`
 - **Maintenance**: `doc-sync`
 - **Development**: `feature-add`
+
+## Available Skills
+- **Distribution**: `plugin-packager`

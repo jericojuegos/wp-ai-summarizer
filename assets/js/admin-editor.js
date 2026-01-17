@@ -1,14 +1,16 @@
-jQuery(document).ready(function($) {
-    $('#ai-spark-summarize-btn').on('click', function(e) {
+jQuery(document).ready(function ($) {
+    $('#ai-spark-summarize-btn').on('click', function (e) {
         e.preventDefault();
 
         var $btn = $(this);
         var $loader = $('#ai-spark-loader');
         var $result = $('#ai-spark-summary-result');
         var $text = $('#ai-spark-summary-text');
-        
-        // Get content from Block Editor (Gutenberg) or Classic Editor (TinyMCE)
+
         var content = '';
+        var language = $('#ai-spark-language').val();
+        if (language === 'No Translation (English)') language = '';
+
         if (typeof wp !== 'undefined' && wp.data && wp.data.select('core/editor')) {
             // Gutenberg
             content = wp.data.select('core/editor').getEditedPostContent();
@@ -32,8 +34,9 @@ jQuery(document).ready(function($) {
         $.post(ai_spark_params.ajax_url, {
             action: 'test_ai_summary', // Reusing the same handler for now
             text: content,
+            target_language: language,
             nonce: ai_spark_params.nonce
-        }, function(response) {
+        }, function (response) {
             $loader.hide();
             $btn.prop('disabled', false);
 

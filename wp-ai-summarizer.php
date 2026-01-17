@@ -97,10 +97,23 @@ class AI_Spark_Summarizer {
 	 * Render the Meta Box content.
 	 */
 	public function render_ai_meta_box( $post ) {
+		$languages = array(
+			''   => 'No Translation (English)',
+			'es' => 'Spanish',
+			'fr' => 'French',
+			'ja' => 'Japanese',
+			'de' => 'German'
+		);
 		?>
 		<div id="ai-spark-meta-container">
-			<p>Click the button below to summarize the current post content.</p>
-			<button type="button" id="ai-spark-summarize-btn" class="button button-secondary" style="width: 100%;">Summarize Content</button>
+			<p>Select target language for the summary:</p>
+			<select id="ai-spark-language" style="width: 100%; margin-bottom: 15px;">
+				<?php foreach ( $languages as $code => $name ) : ?>
+					<option value="<?php echo esc_attr( $name ); ?>"><?php echo esc_html( $name ); ?></option>
+				<?php endforeach; ?>
+			</select>
+
+			<button type="button" id="ai-spark-summarize-btn" class="button button-secondary" style="width: 100%;">Summarize & Translate</button>
 			
 			<div id="ai-spark-summary-result" style="margin-top: 15px; display: none;">
 				<strong>Summary:</strong>
@@ -184,6 +197,7 @@ class AI_Spark_Summarizer {
 		}
 
 		$text = isset( $_POST['text'] ) ? sanitize_textarea_field( $_POST['text'] ) : '';
+		$target_language = isset( $_POST['target_language'] ) ? sanitize_text_field( $_POST['target_language'] ) : '';
 		
 		// Priority: POST data (for manual test) > Environment Variable
 		$api_key = isset( $_POST['api_key'] ) && ! empty( $_POST['api_key'] ) 
@@ -195,7 +209,13 @@ class AI_Spark_Summarizer {
 		}
 
 		$logic = new WP_AI_Summarizer_Logic();
+		
+		// If a target language is specified, we translate after summarizing
 		$result = $logic->summarize_text( $text, $api_key );
+
+		if ( ! is_wp_error( $result ) && ! empty( $target_language ) ) {
+			$result = $logic->translate_text( $result, $target_language, $api_key );
+		}
 
 		if ( is_wp_error( $result ) ) {
 			wp_send_json_error( $result->get_error_message() );
